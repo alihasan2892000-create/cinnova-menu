@@ -214,7 +214,7 @@ with sync_playwright() as p:
     chk('super special: no Kinder/Bounty, lotus+nutella mix', pg.evaluate('!byId.ks4 && !byId.ks5 && byId.ks7.name==="مكس لوتس ونوتيلا" && ITEMS.filter(i=>i.sub==="super").length===6'))
     chk('super special: small 65 (nutella 60), large 12 pcs', pg.evaluate('byId.ks1.sizes.s.price===60 && ["ks2","ks3","ks6","ks7","ks8"].every(k=>byId[k].sizes.s.price===65) && ITEMS.filter(i=>(i.sub==="super"||i.sub==="special")&&i.id!=="kl1").every(i=>i.sizes.s.pieces===6&&i.sizes.l.pieces===12)'))
     chk('custom cake sizes: slabs, no tiers', pg.evaluate('JSON.stringify(CAKE.size.map(x=>x.name))')=='["صغيرة","وسط","نصف بلاطة","بلاطة"]')
-    chk('mini slab: 70, single size, in slabs, 24h', pg.evaluate('byId.kb3.sub==="slab" && byId.kb3.sizes.s.price===70 && Object.keys(byId.kb3.sizes).length===1 && byId.kb3.leadHours===24'))
+    chk('mini slab: 70, 8-10 pcs, single size, in slabs, no pre-booking', pg.evaluate('byId.kb3.sub==="slab" && byId.kb3.sizes.s.price===70 && byId.kb3.sizes.s.pieces==="8 - 10" && Object.keys(byId.kb3.sizes).length===1 && !byId.kb3.leadHours'))
     chk('super special slab prices', pg.evaluate('[unitPrice(byId.kb2,"s"),unitPrice(byId.kb2,"l")]')==[170,340])
     chk('cake sub headers', pg.locator('.subhead').count()==4)
     pg.locator('.cake-banner').click(); pg.wait_for_timeout(500)
