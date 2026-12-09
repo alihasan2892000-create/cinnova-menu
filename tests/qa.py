@@ -215,6 +215,7 @@ with sync_playwright() as p:
     chk('super special: small 65 (nutella 60), large 12 pcs', pg.evaluate('byId.ks1.sizes.s.price===60 && ["ks2","ks3","ks6","ks7","ks8"].every(k=>byId[k].sizes.s.price===65) && ITEMS.filter(i=>(i.sub==="super"||i.sub==="special")&&i.id!=="kl1").every(i=>i.sizes.s.pieces===6&&i.sizes.l.pieces===12)'))
     chk('custom cake sizes: slabs, no tiers', pg.evaluate('JSON.stringify(CAKE.size.map(x=>x.name))')=='["صغيرة","وسط","نصف بلاطة","بلاطة"]')
     chk('mini slab: 70, 8-10 pcs, single size, in slabs, no pre-booking', pg.evaluate('byId.kb3.sub==="slab" && byId.kb3.sizes.s.price===70 && byId.kb3.sizes.s.pieces==="8 - 10" && Object.keys(byId.kb3.sizes).length===1 && !byId.kb3.leadHours'))
+    chk('istanbul kunafa: sharqi + featured, 60/kg 15/uqiya, lotus/nutella', pg.evaluate('byId.s25.cat==="sharqi" && itemsIn("featured").some(i=>i.id==="s25") && byId.s25.price.kg===60 && byId.s25.price.uqiya===15 && JSON.stringify(byId.s25.flavors)===JSON.stringify(["لوتس","نوتيلا"])'))
     chk('super special slab prices', pg.evaluate('[unitPrice(byId.kb2,"s"),unitPrice(byId.kb2,"l")]')==[170,340])
     chk('cake sub headers', pg.locator('.subhead').count()==4)
     pg.locator('.cake-banner').click(); pg.wait_for_timeout(500)
