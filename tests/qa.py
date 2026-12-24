@@ -115,7 +115,7 @@ with sync_playwright() as p:
     m=pg.locator('#view-cat [data-card="f1"]'); m.locator('[data-f="لوتس"]').click(); m.locator('[data-u="t"]').click(); m.locator('[data-a="add"]').click(); pg.wait_for_timeout(100)
     chk('mix: flavor+size key', pg.evaluate('cart["f1|t|لوتس"]')==1)
     msg2=pg.evaluate('(form.name="ت",form.mode="pickup",form.time="2030-01-01T10:00",buildMessage())')
-    for s2 in ['تشيز كيك بنكهة لوتس — 1 قطعة × 10 = 10 ₪','تشيز كيك بنكهة بيستاشيو — 2 قطعة × 10 = 20 ₪','مكس سينوفا بنكهة لوتس (مثلث) — 1 × 15 = 15 ₪']:
+    for s2 in ['تشيز كيك بنكهة لوتس — 1 قطعة × 8 = 8 ₪','تشيز كيك بنكهة بيستاشيو — 2 قطعة × 8 = 16 ₪','مكس سينوفا بنكهة لوتس (مثلث) — 1 × 15 = 15 ₪']:
         chk(f'WA flavor line "{s2}"', s2 in msg2, msg2[:200])
     pg.evaluate("cart={};updateCartUI();form={name:'',mode:'',time:'',address:'',notes:''};goHome()"); pg.wait_for_timeout(500)
     # inc/dec/remove in card
@@ -154,7 +154,7 @@ with sync_playwright() as p:
     chk('WhatsApp opens on valid order', len(urls)==1)
     msg=urls[-1] if urls else ''
     chk('WA number correct', msg.startswith('https://wa.me/972594870202?text='))
-    for s in ['أساور — 2 وقية × 12 = 24 ₪','كيك نوتيلا (كبير · 12 قطعة) — 1 × 120 = 120 ₪','جلي تركي — 3 وقية × 8 = 24 ₪','المجموع: 168 ₪','الاسم: تجربة','رقم التواصل: \u200e0599 123 456','توصيل','العنوان: دير البلح','ملاحظات: بدون مكسرات']:
+    for s in ['أساور — 2 وقية × 12 = 24 ₪','كيك نوتيلا (كبير · 12 قطعة) — 1 × 100 = 100 ₪','جلي تركي — 3 وقية × 8 = 24 ₪','المجموع: 148 ₪','الاسم: تجربة','رقم التواصل: \u200e0599 123 456','توصيل','العنوان: دير البلح','ملاحظات: بدون مكسرات']:
         chk(f'WA msg contains "{s}"', s in msg)
     chk('success screen', pg.locator('.success').count()==1)
     chk('cart cleared after send', pg.evaluate('cartCount()')==0)
@@ -201,7 +201,7 @@ with sync_playwright() as p:
     sp=pathlib.Path(__file__).resolve().parent.parent/'public'/'d'/'g05.html'
     chk('share page per design with og:image (WhatsApp preview)', sp.exists() and 'og:image" content="https://cinnova-menu.cinnova.workers.dev/images/cakes/og/g05.jpg' in sp.read_text(encoding='utf-8') and (sp.parent.parent/'images'/'cakes'/'og'/'g05.jpg').exists())
     chk('custom cake: no carrot flavor, fillings = نوتيلا/كريمة/لوتس/بيستاشيو', pg.evaluate('!CAKE.flavor.some(f=>f.id==="carrot") && JSON.stringify(CAKE.filling.map(f=>f.name))===JSON.stringify(["نوتيلا","كريمة","لوتس","بيستاشيو"]) && !CAKE.deco && !CAKE.color'))
-    chk('eclair 3 / donut 4, three flavors, eclair photo per flavor', pg.evaluate('byId.f7.price===3 && byId.f8.price===4 && byId.f7.featured && byId.f8.featured && JSON.stringify(byId.f7.flavors)===JSON.stringify(["لوتس","بيستاشيو","نوتيلا"]) && JSON.stringify(byId.f8.flavors)===JSON.stringify(byId.f7.flavors) && imgOf(byId.f7,"نوتيلا")==="images/f7_nutella.webp" && imgOf(byId.f8,"نوتيلا")==="images/f8.webp"'))
+    chk('eclair 5 / donut 4, three flavors, eclair photo per flavor', pg.evaluate('byId.f7.price===5 && byId.f8.price===4 && byId.f7.featured && byId.f8.featured && JSON.stringify(byId.f7.flavors)===JSON.stringify(["لوتس","بيستاشيو","نوتيلا"]) && JSON.stringify(byId.f8.flavors)===JSON.stringify(byId.f7.flavors) && imgOf(byId.f7,"نوتيلا")==="images/f7_nutella.webp" && imgOf(byId.f8,"نوتيلا")==="images/f8.webp"'))
     chk('item ids are unique (source)', len(set(__import__("re").findall(r'id:"(\w+)", cat:', open(__import__("pathlib").Path(__file__).resolve().parent.parent/"src"/"menu.html",encoding="utf-8").read())))==len(__import__("re").findall(r'id:"(\w+)", cat:', open(__import__("pathlib").Path(__file__).resolve().parent.parent/"src"/"menu.html",encoding="utf-8").read())))
     _pub=__import__('pathlib').Path(__file__).resolve().parent.parent/'public'
     _m=__import__('json').loads((_pub/'manifest.webmanifest').read_text(encoding='utf-8'))
@@ -212,7 +212,7 @@ with sync_playwright() as p:
     chk('Cinnova biscuits: 40/kg, 10/uqiya, flavors in description', pg.evaluate('byId.p14.cat==="petit" && byId.p14.price.kg===40 && byId.p14.price.uqiya===10 && ["شوكولاتة","بلوبيري","برتقال","ليمون","ريد فيلفت"].every(f=>byId.p14.desc.includes(f))'))
     chk('no senioura / kol w oshkor items', pg.evaluate('ITEMS.every(i=>!/سنيورة|واشكر/.test(i.name)) && !byId.s5 && !byId.s8'))
     chk('super special: no Kinder/Bounty, lotus+nutella mix', pg.evaluate('!byId.ks4 && !byId.ks5 && byId.ks7.name==="مكس لوتس ونوتيلا" && ITEMS.filter(i=>i.sub==="super").length===6'))
-    chk('super special: small 65 (nutella 60), large 12 pcs', pg.evaluate('byId.ks1.sizes.s.price===60 && ["ks2","ks3","ks6","ks7","ks8"].every(k=>byId[k].sizes.s.price===65) && ITEMS.filter(i=>(i.sub==="super"||i.sub==="special")&&i.id!=="kl1").every(i=>i.sizes.s.pieces===6&&i.sizes.l.pieces===12)'))
+    chk('super special: small 65 (nutella 60), large 12 pcs 100, cheesecake 8', pg.evaluate('byId.f3.price===8 && ["ks1","ks2","ks3","ks6","ks7","ks8"].every(k=>byId[k].sizes.l.price===100) && byId.ks1.sizes.s.price===60 && ["ks2","ks3","ks6","ks7","ks8"].every(k=>byId[k].sizes.s.price===65) && ITEMS.filter(i=>(i.sub==="super"||i.sub==="special")&&i.id!=="kl1").every(i=>i.sizes.s.pieces===6&&i.sizes.l.pieces===12)'))
     chk('custom cake sizes: slabs, no tiers', pg.evaluate('JSON.stringify(CAKE.size.map(x=>x.name))')=='["صغيرة","وسط","نصف بلاطة","بلاطة"]')
     chk('mini slab: 70, 8-10 pcs, single size, in slabs, no pre-booking', pg.evaluate('byId.kb3.sub==="slab" && byId.kb3.sizes.s.price===70 && byId.kb3.sizes.s.pieces==="8 - 10" && Object.keys(byId.kb3.sizes).length===1 && !byId.kb3.leadHours'))
     chk('istanbul kunafa: sharqi + featured, 60/kg 15/uqiya, lotus/nutella', pg.evaluate('byId.s25.cat==="sharqi" && itemsIn("featured").some(i=>i.id==="s25") && byId.s25.price.kg===60 && byId.s25.price.uqiya===15 && JSON.stringify(byId.s25.flavors)===JSON.stringify(["لوتس","نوتيلا"])'))

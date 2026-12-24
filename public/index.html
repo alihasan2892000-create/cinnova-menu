@@ -504,9 +504,9 @@ const ITEMS = [
   { id:"kl1", cat:"cake", sub:"special", featured:true, name:"تريند لوكاكو", desc:"", sizes:{ s:{name:"يكفي 8 أشخاص", price:50} }, img:"images/kl1.webp" },
   { id:"f1", cat:"featured", featured:true, name:"مكس سينوفا", desc:"", flavors:["بيستاشيو","لوتس"], flavorImgs:{"لوتس":"images/f1_lotus.webp"}, sizes:{ t:{name:"مثلث", price:15}, s:{name:"صغير", price:20}, m:{name:"وسط", price:25}, l:{name:"كبير", price:30} }, img:"images/f1.webp" },
   { id:"f2", cat:"featured", featured:true, name:"شوكولاتة بلجيكية", desc:"", sizes:{ s:{name:"علبة صغيرة", price:30}, l:{name:"علبة كبيرة", price:50} }, sizeImgs:{l:"images/f2_l.webp"}, img:"images/f2.webp" },
-  { id:"f3", cat:"featured", featured:true, name:"تشيز كيك", desc:"", flavors:["بلوبيري","لوتس","نوتيلا","بيستاشيو"], flavorImgs:{"بيستاشيو":"images/f3_pist.webp","نوتيلا":"images/f3_nut.webp"}, price:10, img:"images/f3.webp" },
+  { id:"f3", cat:"featured", featured:true, name:"تشيز كيك", desc:"", flavors:["بلوبيري","لوتس","نوتيلا","بيستاشيو"], flavorImgs:{"بيستاشيو":"images/f3_pist.webp","نوتيلا":"images/f3_nut.webp"}, price:8, img:"images/f3.webp" },
   { id:"f4", cat:"featured", featured:true, name:"عسل الطاقة بالمكسرات", desc:"", price:13, img:"images/f4.webp" },
-  { id:"f7", cat:"featured", featured:true, name:"إكلير", desc:"", flavors:["لوتس","بيستاشيو","نوتيلا"], flavorImgs:{"لوتس":"images/f7_lotus.webp","بيستاشيو":"images/f7_pistachio.webp","نوتيلا":"images/f7_nutella.webp"}, price:3, img:"images/f7_lotus.webp" },
+  { id:"f7", cat:"featured", featured:true, name:"إكلير", desc:"", flavors:["لوتس","بيستاشيو","نوتيلا"], flavorImgs:{"لوتس":"images/f7_lotus.webp","بيستاشيو":"images/f7_pistachio.webp","نوتيلا":"images/f7_nutella.webp"}, price:5, img:"images/f7_lotus.webp" },
   { id:"f8", cat:"featured", featured:true, name:"دونات", desc:"", flavors:["لوتس","بيستاشيو","نوتيلا"], price:4, img:"images/f8.webp" },
   // حلويات شرقية — السعر للكيلو، والوقية = الكيلو ÷ 4 مقرّبة لأعلى رقم صحيح
   { id:"s20", cat:"sharqi", name:"صينية هدية مكس فاخر", desc:"", sizes:{ s:{price:30}, l:{price:50} }, img:"images/s20.webp" },
@@ -533,12 +533,12 @@ const ITEMS = [
   // كيك — sub: super / special / slab / slice
   // sizes: { s:صغير , l:كبير } لكل حجم عدد القطع والسعر. name اختياري بيغيّر اسم الحجم. leadHours = لازم ينحجز قبلها بكم ساعة
   // سوبر سبيشل: صغير 6 قطع 65 ₪ (النوتيلا 60) ، كبير 12 قطعة 120 ₪
-  { id:"ks1", cat:"cake", sub:"super", name:"كيك نوتيلا", desc:"", sizes:{ s:{pieces:6, price:60}, l:{pieces:12, price:120} }, img:"images/ks1.webp" },
-  { id:"ks2", cat:"cake", sub:"super", name:"كيك بيستاشيو", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:120} }, img:"images/ks2.webp" },
-  { id:"ks3", cat:"cake", sub:"super", name:"كيك لوتس", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:120} }, img:"images/ks3.webp" },
-  { id:"ks6", cat:"cake", sub:"super", name:"مكس نوتيلا وبيستاشيو", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:120} }, img:"images/ks6.webp" },
-  { id:"ks7", cat:"cake", sub:"super", name:"مكس لوتس ونوتيلا", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:120} }, img:"images/ks7.webp" },
-  { id:"ks8", cat:"cake", sub:"super", name:"كيك بالكريمة", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:120} }, img:"images/ks8.webp" },
+  { id:"ks1", cat:"cake", sub:"super", name:"كيك نوتيلا", desc:"", sizes:{ s:{pieces:6, price:60}, l:{pieces:12, price:100} }, img:"images/ks1.webp" },
+  { id:"ks2", cat:"cake", sub:"super", name:"كيك بيستاشيو", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:100} }, img:"images/ks2.webp" },
+  { id:"ks3", cat:"cake", sub:"super", name:"كيك لوتس", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:100} }, img:"images/ks3.webp" },
+  { id:"ks6", cat:"cake", sub:"super", name:"مكس نوتيلا وبيستاشيو", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:100} }, img:"images/ks6.webp" },
+  { id:"ks7", cat:"cake", sub:"super", name:"مكس لوتس ونوتيلا", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:100} }, img:"images/ks7.webp" },
+  { id:"ks8", cat:"cake", sub:"super", name:"كيك بالكريمة", desc:"", sizes:{ s:{pieces:6, price:65}, l:{pieces:12, price:100} }, img:"images/ks8.webp" },
   // سبيشل: صغير 6 قطع 45 ₪ ، كبير 12 قطعة 80 ₪
   { id:"kp1", cat:"cake", sub:"special", name:"كيك بالشوكولاتة", desc:"", sizes:{ s:{pieces:6, price:45}, l:{pieces:12, price:80} }, img:"images/kp1.webp" },
   { id:"kp2", cat:"cake", sub:"special", name:"كيك بالبلوبيري", desc:"", sizes:{ s:{pieces:6, price:45}, l:{pieces:12, price:80} }, img:"images/kp2.webp" },
