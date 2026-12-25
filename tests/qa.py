@@ -186,7 +186,7 @@ with sync_playwright() as p:
     chk('triangle shows 3 flavors', pg.locator('#view-cat [data-card="kc2"] .flv button').all_inner_texts()==['نوتيلا','بيستاشيو','لوتس'])
     chk('sharqi items also in featured', pg.evaluate('["s12","s22","s23"].every(id=>itemsIn("featured").includes(byId[id]) && byId[id].cat==="sharqi")'))
     chk('flavor names read naturally', pg.evaluate('[withFlavor("كرواسون بيضاوي","بالجبنة الصفراء",byId.m10), withFlavor("معجنات باللحوم","كفتة عجل",byId.m11), withFlavor("كيت كات","بلوبيري",byId.m8)]')==['كرواسون بيضاوي بالجبنة الصفراء','معجنات باللحوم — كفتة عجل','كيت كات بنكهة بلوبيري'])
-    chk('nammoura lauz 25/7, burma split into lauz + walnut, layer cake 10', pg.evaluate('byId.s11.price.kg===25 && byId.s11.price.uqiya===7 && byId.s18.name==="بورمة لوز" && byId.s24.name==="بورمة عين جمل" && byId.f5.price===10'))
+    chk('nammoura lauz 25/7, burma split into lauz + walnut, layer cake 8', pg.evaluate('byId.s11.price.kg===25 && byId.s11.price.uqiya===7 && byId.s18.name==="بورمة لوز" && byId.s24.name==="بورمة عين جمل" && byId.f5.price===8'))
     chk('layer cake moved to cake slices', pg.evaluate('byId.f5.cat==="cake" && byId.f5.sub==="slice" && !byId.f5.featured'))
     pg.evaluate('go("gallery")'); pg.wait_for_timeout(500)
     chk('gallery page: grid of all cake photos, no categories', pg.locator('#view-cat .gal-grid figure').count()==pg.evaluate('GALLERY.length') and pg.locator('#view-cat .item').count()==0 and pg.locator('#view-cat .subnav').count()==0)
