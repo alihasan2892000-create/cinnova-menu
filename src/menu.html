@@ -103,8 +103,6 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.lw *{animation:none!important;opacity:1!important}}
 .hero h1{margin:14px 0 4px;font-size:20px;font-weight:600}
 .hero p{margin:0;color:var(--muted);font-size:14px}
-.hero .greet{display:inline-flex;align-items:center;gap:7px;margin:2px 0 10px;padding:5px 14px;border-radius:999px;border:1px solid rgba(243,210,117,.35);background:linear-gradient(90deg,rgba(194,154,84,.16),rgba(243,210,117,.10),rgba(194,154,84,.16));color:var(--cream,#F3D275);font-size:13px;font-weight:500}
-.hero .greet b{font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.5px}
 .chips-info{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .chip-i{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--line-2);font-size:12.5px;color:var(--cream)}
 .chip-i svg{width:14px;height:14px}
@@ -428,8 +426,7 @@ textarea.inp{min-height:80px;resize:vertical}
       <canvas class="snow" id="snow-hero"></canvas>
       <div class="hero-logo" id="hero-logo" title="اضغط على السينابون">__HERO__</div>
       <h1 class="reveal" style="--d:2">أهلاً بكم في سينوفا</h1>
-      <p class="greet reveal" id="greet" style="--d:3" hidden>❄ كل عام وأنتم بخير · عامٌ سعيد <b>2027</b></p>
-      <p class="reveal" style="--d:3.5">اختر ما تحب، وأرسل طلبك عبر واتساب</p>
+      <p class="reveal" style="--d:3">اختر ما تحب، وأرسل طلبك عبر واتساب</p>
       <div class="chips-info reveal" style="--d:4">
         <span class="chip-i"><span class="ico-pin"></span>دير البلح</span>
         <span class="chip-i"><span class="ico-truck"></span>توصيل أو استلام</span>
@@ -484,7 +481,7 @@ const SHOP = {
   phone: "+972594870202",
   currency: "₪",
   cakeLeadHours: 24,                // أقل مدة قبل موعد استلام الكيك الخاص (بالساعات)
-  snow: true                        // ثلج نازل بالشاشة الافتتاحية والبانر + تهنئة رأس السنة. false = بيطفوا الاثنين
+  snow: true                        // ثلج نازل بالشاشة الافتتاحية والبانر (موسم رأس السنة). false = بيطفى
 };
 
 const UNITS = { kg: "كيلو", uqiya: "وقية", piece: "قطعة" };
@@ -1274,7 +1271,6 @@ function snowfall(cv, n){
   if("IntersectionObserver" in window) new IntersectionObserver(es=>es[0].isIntersecting&&!document.hidden?start():stop()).observe(cv); else start();
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); else if(cv.isConnected&&cv.offsetParent) start(); });
 }
-if(SHOP.snow) $("#greet").hidden=false;
 snowfall($("#snow-splash"),70); snowfall($("#snow-hero"),45);
 /* splash: once per session, tap to skip */
 (()=>{ const sp=$("#splash"); let seen=false; try{ seen=sessionStorage.getItem("cinnova-splash")==="1" }catch(e){}
