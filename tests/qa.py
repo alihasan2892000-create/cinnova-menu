@@ -27,6 +27,7 @@ with sync_playwright() as p:
     chk('splash gone after ~2.3s', pg.locator('#splash').count()==0)
     chk('home view active', pg.evaluate('document.querySelector("#view-home").classList.contains("active")'))
     chk('hero logo rendered (svg)', pg.locator('#hero-logo svg').count()==1)
+    chk('new year greeting shown', pg.evaluate('(()=>{const g=document.querySelector("#greet"); return !!g && !g.hidden && g.offsetHeight>0 && g.textContent.includes("كل عام وأنتم بخير") && g.textContent.includes("2027")})()'))
     chk('snow falling in hero (canvas drawn, no clicks blocked)', pg.evaluate('''(()=>{const c=document.querySelector("#snow-hero"); if(!c||!SHOP.snow) return false; const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>0) n++; return n>50 && getComputedStyle(c).pointerEvents==="none";})()'''))
     chk('header/foot logos loaded', pg.evaluate('[...document.querySelectorAll("[data-logo]")].every(i=>i.complete&&i.naturalWidth>0)'))
     # data integrity
