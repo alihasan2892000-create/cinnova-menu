@@ -27,6 +27,7 @@ with sync_playwright() as p:
     chk('splash gone after ~2.3s', pg.locator('#splash').count()==0)
     chk('home view active', pg.evaluate('document.querySelector("#view-home").classList.contains("active")'))
     chk('hero logo rendered (svg)', pg.locator('#hero-logo svg').count()==1)
+    chk('snow falling in hero (canvas drawn, no clicks blocked)', pg.evaluate('''(()=>{const c=document.querySelector("#snow-hero"); if(!c||!SHOP.snow) return false; const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=4) if(d[i]>0) n++; return n>50 && getComputedStyle(c).pointerEvents==="none";})()'''))
     chk('header/foot logos loaded', pg.evaluate('[...document.querySelectorAll("[data-logo]")].every(i=>i.complete&&i.naturalWidth>0)'))
     # data integrity
     data=pg.evaluate('''()=>({cats:CATS.map(c=>c.id), items:ITEMS.map(i=>({id:i.id,cat:i.cat,sub:i.sub,price:i.price,sizes:i.sizes,f:!!i.featured}))})''')
@@ -315,6 +316,7 @@ with sync_playwright() as p:
     ctx=b.new_context(viewport={'width':390,'height':844},reduced_motion='reduce'); ctx.route('**/fonts.g*/**',lambda r:r.abort())
     pg=ctx.new_page(); pg.goto(F); pg.wait_for_timeout(2600)
     chk('reduced-motion: content visible', pg.evaluate('getComputedStyle(document.querySelector(".hero h1")).opacity')=='1')
+    chk('reduced-motion: no snow', pg.locator('canvas.snow').count()==0)
     ctx.close(); b.close()
 
 fails=[r for r in R if not r[1]]

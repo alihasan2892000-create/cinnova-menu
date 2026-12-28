@@ -71,7 +71,12 @@ img{display:block;max-width:100%}
 @keyframes viewBack{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 
 /* ---------- Hero ---------- */
-.hero{padding:6px 20px 8px;text-align:center}
+.hero{position:relative;padding:6px 20px 8px;text-align:center}
+.hero>*:not(.snow){position:relative;z-index:1}
+/* ثلج موسمي (رأس السنة) — بيتشغّل وبيطفى من SHOP.snow */
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.hero .snow{top:-64px;height:calc(100% + 64px);z-index:2;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#splash .snow{z-index:1}
 .hero-logo{width:min(80%,310px);margin:0 auto;cursor:pointer;-webkit-user-select:none;user-select:none}
 .hero-logo svg{display:block;width:100%;height:auto;overflow:visible}
 /* animated wordmark */
@@ -400,6 +405,7 @@ textarea.inp{min-height:80px;resize:vertical}
 <body>
 
 <div id="splash" aria-hidden="true">
+  <canvas class="snow" id="snow-splash"></canvas>
   <div class="splash-in">
     <div class="splash-glow"></div>
     <img class="splash-logo" data-logo="badge" alt="سينوفا">
@@ -417,6 +423,7 @@ textarea.inp{min-height:80px;resize:vertical}
       <button class="icon-btn js-cart" aria-label="السلة"><span class="ico-bag"></span><span class="badge"></span></button>
     </header>
     <div class="hero">
+      <canvas class="snow" id="snow-hero"></canvas>
       <div class="hero-logo" id="hero-logo" title="اضغط على السينابون">__HERO__</div>
       <h1 class="reveal" style="--d:2">أهلاً بكم في سينوفا</h1>
       <p class="reveal" style="--d:3">اختر ما تحب، وأرسل طلبك عبر واتساب</p>
@@ -473,7 +480,8 @@ const SHOP = {
   whatsapp: "972594870202",          // بدون + وبدون مسافات
   phone: "+972594870202",
   currency: "₪",
-  cakeLeadHours: 24                 // أقل مدة قبل موعد استلام الكيك الخاص (بالساعات)
+  cakeLeadHours: 24,                // أقل مدة قبل موعد استلام الكيك الخاص (بالساعات)
+  snow: true                        // ثلج نازل بالشاشة الافتتاحية والبانر (موسم رأس السنة). false = بيطفى
 };
 
 const UNITS = { kg: "كيلو", uqiya: "وقية", piece: "قطعة" };
@@ -1241,6 +1249,29 @@ let startHero=()=>{};
   let started=false; startHero=()=>{ if(started) return; started=true; hl.classList.remove("wait"); setTimeout(()=>hl.classList.add("played"),2400); };
   $("#hero-logo").addEventListener("click",()=>{ hl.classList.add("played"); hl.classList.remove("hop"); void hl.getBoundingClientRect(); hl.classList.add("hop"); navigator.vibrate&&navigator.vibrate(15); });
 })();
+/* ثلج موسمي: canvas خفيف، بيوقف لما يختفي عن الشاشة، وما بيشتغل مع "تقليل الحركة" */
+function snowfall(cv, n){
+  if(!cv) return;
+  if(!SHOP.snow || matchMedia("(prefers-reduced-motion: reduce)").matches){ cv.remove(); return; }
+  const g=cv.getContext("2d"), dpr=Math.min(devicePixelRatio||1,2); let W=0,H=0,on=false,raf=0,last=0;
+  const size=()=>{ W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0); };
+  const mk=(top)=>({ x:Math.random()*W, y:top?-10:Math.random()*H, r:.8+Math.random()*2.4, vy:14+Math.random()*26, sw:Math.random()*6.28, sp:.6+Math.random()*1.2, a:.45+Math.random()*.5, star:Math.random()<.28, rot:Math.random()*6.28 });
+  size(); const F=Array.from({length:n},()=>mk(false));
+  const star=(f)=>{ const R=f.r*2.3; g.save(); g.translate(f.x,f.y); g.rotate(f.rot); g.beginPath();
+    for(let i=0;i<3;i++){ const a=i*Math.PI/3; g.moveTo(-R*Math.cos(a),-R*Math.sin(a)); g.lineTo(R*Math.cos(a),R*Math.sin(a)); }
+    g.lineWidth=1; g.strokeStyle=`rgba(255,246,224,${f.a})`; g.stroke(); g.restore(); };
+  const tick=(t)=>{ if(!on) return; const dt=Math.min(.05,(t-(last||t))/1000); last=t;
+    if(cv.clientWidth!==W||cv.clientHeight!==H) size();
+    g.clearRect(0,0,W,H);
+    for(const f of F){ f.y+=f.vy*dt; f.sw+=f.sp*dt; f.x+=Math.sin(f.sw)*12*dt; f.rot+=dt*.5;
+      if(f.y>H+10||f.x<-10||f.x>W+10) Object.assign(f,mk(true));
+      if(f.star) star(f); else { g.beginPath(); g.arc(f.x,f.y,f.r,0,6.283); g.fillStyle=`rgba(255,246,224,${f.a})`; g.fill(); } }
+    raf=requestAnimationFrame(tick); };
+  const start=()=>{ if(on) return; on=true; last=0; raf=requestAnimationFrame(tick); }, stop=()=>{ on=false; cancelAnimationFrame(raf); };
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>es[0].isIntersecting&&!document.hidden?start():stop()).observe(cv); else start();
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) stop(); else if(cv.isConnected&&cv.offsetParent) start(); });
+}
+snowfall($("#snow-splash"),70); snowfall($("#snow-hero"),45);
 /* splash: once per session, tap to skip */
 (()=>{ const sp=$("#splash"); let seen=false; try{ seen=sessionStorage.getItem("cinnova-splash")==="1" }catch(e){}
   const hide=()=>{ if(sp.classList.contains("out")) return; sp.classList.add("out"); setTimeout(startHero,350); setTimeout(()=>sp.remove(),900); try{ sessionStorage.setItem("cinnova-splash","1") }catch(e){} };
